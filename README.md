@@ -39,8 +39,24 @@ Judul dan deskripsi halaman juga ada di `index.html`.
 Data proyek dan email masih contoh/placeholder karena belum ada info tambahan dari
 Anda. Silakan sesuaikan sebelum publikasi.
 
-## Deploy
+## Deploy ke GitHub Pages
 
-Build dengan `npm run build`, lalu upload folder `dist` ke Vercel, Netlify,
-Cloudflare Pages, atau hosting statis lainnya. Untuk Vercel, import repository ini
-dan biarkan framework deteksi Vite (build: `npm run build`, output: `dist`).
+Repository ini sudah siap di-deploy ke GitHub Pages lewat GitHub Actions.
+
+1. Buka **Settings → Pages → Build and deployment → Source** dan pilih
+   **GitHub Actions**.
+2. Push ke branch `main`. Workflow `.github/workflows/deploy.yml` akan membangun
+   dan men-deploy situs ke:
+   `https://ahmfajarasrori06Web-dev.github.io/portofolio/`
+3. Base path sudah disetel di `vite.config.js` (`/portofolio/`).
+
+Catatan: kalau push dilakukan sebelum Pages diaktifkan, workflow akan gagal di
+langkah pertama. Setelah mengaktifkan GitHub Actions sebagai sumber Pages, buka
+tab **Actions → Deploy to GitHub Pages → Re-run all jobs**.
+
+Kalau memakai custom domain, ubah `base` pada `vite.config.js` dan konfigurasi
+domain di Settings → Pages.
+
+Sebagai alternatif, build dengan `npm run build` dan upload folder `dist` ke
+hosting statis lain (Vercel, Netlify, Cloudflare Pages) dengan build command
+`npm run build` dan output directory `dist`.
